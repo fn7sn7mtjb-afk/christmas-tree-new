@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b18" />
+    <meta name="description" content="3D 交互式璀璨圣诞树 —— 粒子圣诞树、音乐律动、手势控制与定制问候" />
+    <title>璀璨圣诞树 · Merry Christmas</title>
+    <!-- 内联 SVG 图标：不产生额外请求，也不会 404 -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b18'/%3E%3Cpath d='M16 5l2.6 6.9 7.4.5-5.7 4.8 1.8 7.2L16 20.3l-6.1 4.1 1.8-7.2-5.7-4.8 7.4-.5z' fill='%23ffd98a'/%3E%3C/svg%3E"
+    />
+    <!--
+      字体：刻意不引用任何外部字体服务。
+      Playfair Display 这类 webfont 走 Google Fonts，在国内网络/内网环境下经常
+      拉不到，会导致标题回退且首屏多出十几个阻塞请求。
+      这里改用系统衬线字体栈（见 index.css 的 --font-display），零网络请求。
+      如果你确实想用 Playfair Display：把 woff2 放进 public/fonts/，
+      在 index.css 里加 @font-face 即可，无需改任何组件。
+    -->
+    <style>
+      html, body, #root { height: 100%; }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #070b18;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      canvas { touch-action: none; }
+      .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,217,138,0.35); border-radius: 2px; }
+      @keyframes shimmer { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      .shimmer { animation: shimmer 3s ease-in-out infinite; }
+      input[type='range'] { -webkit-appearance: none; appearance: none; }
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 12px; height: 12px; border-radius: 999px;
+        background: currentColor; border: none; cursor: pointer;
+      }
+      input[type='range'] { color: rgba(255,255,255,0.6); }
+    </style>
+    <script type="module" crossorigin src="./assets/index-S5G6iXrR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B2-kQirP.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
